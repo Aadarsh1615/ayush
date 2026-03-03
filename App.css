@@ -1,0 +1,266 @@
+.app-shell {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  min-height: 100vh;
+  background-color: #f5f7fb;
+  color: #123047;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.sidebar {
+  background: linear-gradient(180deg, #edf3ff 0%, #f6fbff 100%);
+  border-right: 1px solid rgba(15, 23, 42, 0.08);
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.sidebar-header h1 {
+  font-size: 1.25rem;
+  margin: 0;
+  font-weight: 700;
+}
+
+.sidebar-subtitle {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.nav-button {
+  width: 100%;
+  text-align: left;
+  padding: 0.8rem 1rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background-color: #e2e8f0;
+  color: #0f172a;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nav-button:hover {
+  background-color: #dbeafe;
+}
+
+.nav-button.active {
+  background: linear-gradient(135deg, #2563eb, #16a34a);
+  color: #ffffff;
+  box-shadow: 0 10px 30px rgba(37, 99, 235, 0.35);
+}
+
+.main-panel {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.main-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('/images/dashboard-bg.png');
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.88);
+  transform: scale(1.02);
+}
+
+.main-overlay {
+  position: relative;
+  z-index: 1;
+  padding: 2.5rem 3rem;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.55), transparent 55%),
+    radial-gradient(circle at bottom right, rgba(22, 163, 74, 0.4), transparent 55%);
+}
+
+.main-header {
+  max-width: 640px;
+  color: #f9fafb;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(226, 232, 240, 0.3);
+  margin-bottom: 0.75rem;
+}
+
+.main-title {
+  margin: 0 0 0.5rem;
+  font-size: 2rem;
+}
+
+.main-description {
+  margin: 0;
+  font-size: 0.95rem;
+  max-width: 520px;
+  color: #e2e8f0;
+}
+
+.section-card {
+  margin-top: 0.5rem;
+  max-width: 980px;
+  background: rgba(248, 250, 252, 0.96);
+  border-radius: 24px;
+  padding: 1.75rem 2rem 1.5rem;
+  box-shadow: 0 28px 60px rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(16px);
+}
+
+.section-card h2 {
+  margin: 0 0 0.2rem;
+  font-size: 1.35rem;
+}
+
+.section-subtitle {
+  margin: 0 0 1.25rem;
+  font-size: 0.9rem;
+  color: #64748b;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.5rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.form-field.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-field label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  border-radius: 0.75rem;
+  border: 1px solid #cbd5f0;
+  padding: 0.6rem 0.8rem;
+  font: inherit;
+  color: #0f172a;
+  background-color: #ffffff;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.25);
+  background-color: #f8fafc;
+}
+
+.form-field input[type='file'] {
+  padding: 0.4rem 0.6rem;
+  background-color: #f8fafc;
+}
+
+.checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-top: 0.25rem;
+}
+
+.checkbox-group label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #1e293b;
+}
+
+.section-actions {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.primary,
+.secondary {
+  border-radius: 999px;
+  padding: 0.6rem 1.6rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+}
+
+.primary {
+  background: linear-gradient(135deg, #2563eb, #16a34a);
+  color: #ffffff;
+  box-shadow: 0 16px 35px rgba(37, 99, 235, 0.45);
+}
+
+.primary:hover {
+  filter: brightness(1.05);
+}
+
+.secondary {
+  background-color: rgba(15, 23, 42, 0.06);
+  color: #0f172a;
+}
+
+.secondary:hover {
+  background-color: rgba(15, 23, 42, 0.1);
+}
+
+@media (max-width: 960px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    border-right: none;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  }
+
+  .main-overlay {
+    padding: 1.75rem 1.25rem 2.25rem;
+  }
+
+  .section-card {
+    padding: 1.5rem 1.4rem 1.25rem;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
